@@ -14,5 +14,9 @@ public final class Constants {
 
     public static final int ID_START = 1000;
 
+    public static final double INSURANCE_DISCOUNT_RATE = 0.30;
+    public static final double SENIOR_DISCOUNT_RATE = 0.10;
+    public static final int SENIOR_AGE = 60;
+
     private Constants() { }
 }
