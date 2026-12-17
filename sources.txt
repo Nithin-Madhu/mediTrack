@@ -1,7 +1,0 @@
-C:\Users\Nithin\Desktop\Personal\Java\mediTrack\src\com\airtribe\meditrack\Main.java
-C:\Users\Nithin\Desktop\Personal\Java\mediTrack\src\com\airtribe\meditrack\constants\Constants.java
-C:\Users\Nithin\Desktop\Personal\Java\mediTrack\src\com\airtribe\meditrack\entity\AppointmentStatus.java
-C:\Users\Nithin\Desktop\Personal\Java\mediTrack\src\com\airtribe\meditrack\entity\Specialization.java
-C:\Users\Nithin\Desktop\Personal\Java\mediTrack\src\com\airtribe\meditrack\exception\AppointmentNotFoundException.java
-C:\Users\Nithin\Desktop\Personal\Java\mediTrack\src\com\airtribe\meditrack\exception\InvalidDataException.java
-C:\Users\Nithin\Desktop\Personal\Java\mediTrack\src\com\airtribe\meditrack\util\Validator.java
