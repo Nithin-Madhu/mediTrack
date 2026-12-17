@@ -1,0 +1,40 @@
+package com.airtribe.meditrack.entity;
+
+import com.airtribe.meditrack.util.Validator;
+
+public class Doctor extends Person {
+
+    private Specialization specialization;
+    private double consultationFee;
+
+    public Doctor(String name, int age, String phone,
+                  Specialization specialization, double consultationFee) {
+        super(name, age, phone);
+        this.specialization = Validator.requireNonNull(specialization, "Specialization");
+        this.consultationFee = Validator.requirePositive(consultationFee, "Consultation fee");
+    }
+
+    public Doctor(int id, String name, int age, String phone,
+                  Specialization specialization, double consultationFee) {
+        super(id, name, age, phone);
+        this.specialization = Validator.requireNonNull(specialization, "Specialization");
+        this.consultationFee = Validator.requirePositive(consultationFee, "Consultation fee");
+    }
+
+    public Specialization getSpecialization() { return specialization; }
+    public double getConsultationFee() { return consultationFee; }
+
+    public void setSpecialization(Specialization specialization) {
+        this.specialization = Validator.requireNonNull(specialization, "Specialization");
+    }
+
+    public void setConsultationFee(double consultationFee) {
+        this.consultationFee = Validator.requirePositive(consultationFee, "Consultation fee");
+    }
+
+    @Override
+    public String getSummary() {
+        return "Dr. " + super.getSummary() + ", " + specialization.getDisplayName()
+                + ", fee " + consultationFee;
+    }
+}

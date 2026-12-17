@@ -1,6 +1,7 @@
 package com.airtribe.meditrack.util;
 
 import com.airtribe.meditrack.constants.Constants;
+import com.airtribe.meditrack.entity.Specialization;
 import com.airtribe.meditrack.exception.InvalidDataException;
 
 public final class Validator {
@@ -37,5 +38,12 @@ public final class Validator {
             throw new InvalidDataException("Phone must be exactly 10 digits");
         }
         return phone;
+    }
+
+    public static <T> T requireNonNull(T value, String field) {
+        if (value == null) {
+            throw new InvalidDataException(field + " must not be null");
+        }
+        return value;
     }
 }
