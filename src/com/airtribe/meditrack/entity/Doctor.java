@@ -1,8 +1,9 @@
 package com.airtribe.meditrack.entity;
 
+import com.airtribe.meditrack.contracts.Payable;
 import com.airtribe.meditrack.util.Validator;
 
-public class Doctor extends Person {
+public class Doctor extends Person implements Cloneable, Payable {
 
     private Specialization specialization;
     private double consultationFee;
@@ -36,5 +37,20 @@ public class Doctor extends Person {
     public String getSummary() {
         return "Dr. " + super.getSummary() + ", " + specialization.getDisplayName()
                 + ", fee " + consultationFee;
+    }
+
+    @Override
+    public Doctor clone() {
+        try {
+            Doctor clone = (Doctor) super.clone();
+            return clone;
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError();
+        }
+    }
+
+    @Override
+    public double calculateAmount() {
+        return consultationFee;
     }
 }

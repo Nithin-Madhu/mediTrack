@@ -46,4 +46,11 @@ public final class Validator {
         }
         return value;
     }
+
+    public static double requireNonNegative(double value, String field) {
+        if (value < 0) {
+            throw new InvalidDataException(field + " must not be negative");
+        }
+        return value;
+    }
 }
