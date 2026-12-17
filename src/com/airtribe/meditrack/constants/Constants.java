@@ -12,5 +12,7 @@ public final class Constants {
     public static final int MIN_AGE = 0;
     public static final int MAX_AGE = 120;
 
+    public static final int ID_START = 1000;
+
     private Constants() { }
 }

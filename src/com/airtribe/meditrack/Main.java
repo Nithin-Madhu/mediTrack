@@ -6,5 +6,9 @@ public class Main {
 
         System.out.println("Starting mediTrack....");
 
+        com.airtribe.meditrack.entity.Person p =
+                new com.airtribe.meditrack.entity.Person("Asha", 30, "9876543210");
+        System.out.println(p.describe());
+
     }
 }
