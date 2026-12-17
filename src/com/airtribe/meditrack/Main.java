@@ -1,4 +1,4 @@
-package src.com.airtribe.meditrack;
+package com.airtribe.meditrack;
 
 public class Main {
 
