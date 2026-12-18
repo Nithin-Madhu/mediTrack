@@ -48,4 +48,19 @@ public class Patient extends Person implements Cloneable {
     public String getSummary() {
         return "Patient " + super.getSummary() + ", history " + medicalHistory;
     }
+
+    public String toCsv() {
+        return getId() + "," + getName() + "," + getAge() + "," + getPhone() + ","
+                + String.join("|", medicalHistory);
+    }
+
+    public static Patient fromCsv(String[] f) {
+        Patient p = new Patient(Integer.parseInt(f[0]), f[1], Integer.parseInt(f[2]), f[3]);
+        if (f.length > 4 && !f[4].isBlank()) {
+            for (String entry : f[4].split("\\|")) {
+                p.addHistory(entry);
+            }
+        }
+        return p;
+    }
 }

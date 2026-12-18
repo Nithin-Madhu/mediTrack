@@ -62,4 +62,9 @@ public class Appointment extends MedicalEntity implements Cloneable {
         return "Dr. " + doctor.getName() + " with " + patient.getName()
                 + " at " + DateUtil.format(dateTime) + " [" + status + "]";
     }
+
+    public String toCsv() {
+        return getId() + "," + doctor.getId() + "," + patient.getId() + ","
+                + DateUtil.format(dateTime) + "," + status;
+    }
 }

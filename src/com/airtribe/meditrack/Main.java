@@ -1,5 +1,6 @@
 package com.airtribe.meditrack;
 
+import com.airtribe.meditrack.constants.Constants;
 import com.airtribe.meditrack.contracts.BillingStrategy;
 import com.airtribe.meditrack.entity.AppointmentStatus;
 import com.airtribe.meditrack.entity.Doctor;
@@ -27,9 +28,17 @@ public class Main {
     private static final AppointmentService appointmentService = new AppointmentService();
     private static ConsoleHelper console;
 
+    private static final String DOCTORS_FILE = Constants.DOCTORS_FILE;
+    private static final String PATIENTS_FILE = Constants.PATIENTS_FILE;
+    private static final String APPOINTMENTS_FILE = Constants.APPOINTMENTS_FILE;
+
+
     public static void main(String[] args) {
         System.out.println("Starting MediTrack....");
         console = new ConsoleHelper(new Scanner(System.in));
+        if (List.of(args).contains("--loadData")) {
+            loadData();
+        }
 
         boolean running = true;
         while (running) {
@@ -45,7 +54,7 @@ public class Main {
                     case 6 -> searchDoctors();
                     case 7 -> searchPatients();
                     case 8 -> listAppointments();
-                    case 0 -> running = false;
+                    case 0 -> { saveData(); running = false; }
                     default -> System.out.println("Unknown option.");
                 }
             } catch (InvalidDataException e) {
@@ -101,7 +110,7 @@ public class Main {
         Patient p = patientService.getById(patientId);
         var appointment = appointmentService.book(d, p, when);
         System.out.println("Booked (id " + appointment.getId() + "): " + appointment.describe());
-    }0
+    }
 
     private static void manageAppointment() throws AppointmentNotFoundException {
         int id = console.readInt("Appointment id: ");
@@ -151,5 +160,19 @@ public class Main {
             String marker = a.getStatus() == AppointmentStatus.CANCELLED ? "(cancelled) " : "";
             System.out.println(marker + a.describe());
         }
+    }
+
+    private static void loadData() {
+        doctorService.loadFromFile(DOCTORS_FILE);
+        patientService.loadFromFile(PATIENTS_FILE);
+        appointmentService.loadFromFile(APPOINTMENTS_FILE, doctorService, patientService);
+        System.out.println("Data loaded.");
+    }
+
+    private static void saveData() {
+        doctorService.saveToFile(DOCTORS_FILE);
+        patientService.saveToFile(PATIENTS_FILE);
+        appointmentService.saveToFile(APPOINTMENTS_FILE);
+        System.out.println("Data saved.");
     }
 }

@@ -4,7 +4,10 @@ import com.airtribe.meditrack.contracts.Searchable;
 import com.airtribe.meditrack.entity.Doctor;
 import com.airtribe.meditrack.entity.Specialization;
 import com.airtribe.meditrack.exception.InvalidDataException;
+import com.airtribe.meditrack.util.CSVUtil;
 import com.airtribe.meditrack.util.DataStore;
+import com.airtribe.meditrack.util.IdGenerator;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -47,5 +50,18 @@ public class DoctorService implements Searchable<Doctor> {
     public boolean matches(Doctor doctor, String keyword) {
         return doctor.getName().toLowerCase().contains(keyword)
                 || doctor.getSpecialization().getDisplayName().toLowerCase().contains(keyword);
+    }
+
+    public void saveToFile(String path) {
+        List<String> lines = new ArrayList<>();
+        for (Doctor d : store) lines.add(d.toCsv());   // use Patient for PatientService
+        CSVUtil.write(path, "id,name,age,phone,specialization,fee", lines);
+    }
+
+    public void loadFromFile(String path) {
+        for (Doctor d : CSVUtil.read(path, Doctor::fromCsv)) {   // Patient::fromCsv for PatientService
+            store.add(d);
+            IdGenerator.advanceTo(d.getId());
+        }
     }
 }

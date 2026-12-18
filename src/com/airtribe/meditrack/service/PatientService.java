@@ -1,9 +1,12 @@
 package com.airtribe.meditrack.service;
 
 import com.airtribe.meditrack.contracts.Searchable;
+import com.airtribe.meditrack.entity.Doctor;
 import com.airtribe.meditrack.entity.Patient;
 import com.airtribe.meditrack.exception.InvalidDataException;
+import com.airtribe.meditrack.util.CSVUtil;
 import com.airtribe.meditrack.util.DataStore;
+import com.airtribe.meditrack.util.IdGenerator;
 import com.airtribe.meditrack.util.Validator;
 import java.util.ArrayList;
 import java.util.List;
@@ -66,5 +69,18 @@ public class PatientService implements Searchable<Patient> {
     public boolean matches(Patient patient, String keyword) {
         return patient.getName().toLowerCase().contains(keyword)
                 || patient.getPhone().contains(keyword);
+    }
+
+    public void saveToFile(String path) {
+        List<String> lines = new ArrayList<>();
+        for (Patient p : store) lines.add(p.toCsv());   // use Patient for PatientService
+        CSVUtil.write(path, "id,name,age,phone,history", lines);
+    }
+
+    public void loadFromFile(String path) {
+        for (Patient p : CSVUtil.read(path, Patient::fromCsv)) {   // Patient::fromCsv for PatientService
+            store.add(p);
+            IdGenerator.advanceTo(p.getId());
+        }
     }
 }

@@ -53,4 +53,14 @@ public class Doctor extends Person implements Cloneable, Payable {
     public double calculateAmount() {
         return consultationFee;
     }
+
+    public String toCsv() {
+        return getId() + "," + getName() + "," + getAge() + "," + getPhone() + ","
+                + specialization + "," + consultationFee;
+    }
+
+    public static Doctor fromCsv(String[] f) {
+        return new Doctor(Integer.parseInt(f[0]), f[1], Integer.parseInt(f[2]), f[3],
+                Specialization.valueOf(f[4]), Double.parseDouble(f[5]));
+    }
 }

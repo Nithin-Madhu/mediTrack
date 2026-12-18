@@ -9,9 +9,8 @@ import com.airtribe.meditrack.entity.Doctor;
 import com.airtribe.meditrack.entity.Patient;
 import com.airtribe.meditrack.exception.AppointmentNotFoundException;
 import com.airtribe.meditrack.exception.InvalidDataException;
-import com.airtribe.meditrack.util.DataStore;
-import com.airtribe.meditrack.util.DateUtil;
-import com.airtribe.meditrack.util.Validator;
+import com.airtribe.meditrack.util.*;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -81,5 +80,26 @@ public class AppointmentService {
         Appointment a = get(appointmentId);
         Bill bill = strategy.generateBill(a);
         return BillSummary.of(bill, a.getPatient(), a.getDoctor());
+    }
+
+    public void saveToFile(String path) {
+        List<String> lines = new ArrayList<>();
+        for (Appointment a : store) lines.add(a.toCsv());
+        CSVUtil.write(path, "id,doctorId,patientId,dateTime,status", lines);
+    }
+
+    public void loadFromFile(String path, DoctorService doctors, PatientService patients) {
+        List<Appointment> loaded = CSVUtil.read(path, f -> {
+            int id = Integer.parseInt(f[0]);
+            Doctor d = doctors.getById(Integer.parseInt(f[1]));
+            Patient p = patients.getById(Integer.parseInt(f[2]));
+            LocalDateTime when = DateUtil.parse(f[3]);
+            AppointmentStatus status = AppointmentStatus.valueOf(f[4]);
+            return new Appointment(id, d, p, when, status);
+        });
+        for (Appointment a : loaded) {
+            store.add(a);
+            IdGenerator.advanceTo(a.getId());
+        }
     }
 }
