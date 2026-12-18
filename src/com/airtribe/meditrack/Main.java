@@ -80,8 +80,7 @@ public class Main {
         Specialization spec = Specialization.valueOf(
                 console.readLine("Specialization: ").trim().toUpperCase());
         double fee = console.readDouble("Consultation fee: ");
-        Doctor d = console.readValidated(() ->
-                doctorService.add(new Doctor(name, age, phone, spec, fee)));
+        Doctor d = doctorService.add(new Doctor(name, age, phone, spec, fee));
         System.out.println("Added: " + d.describe());
     }
 
@@ -89,8 +88,7 @@ public class Main {
         String name = console.readLine("Name: ");
         int age = console.readInt("Age: ");
         String phone = console.readLine("Phone: ");
-        Patient p = console.readValidated(() ->
-                patientService.add(new Patient(name, age, phone)));
+        Patient p = patientService.add(new Patient(name, age, phone));
         System.out.println("Added: " + p.describe());
     }
 
@@ -102,8 +100,8 @@ public class Main {
         Doctor d = doctorService.getById(doctorId);
         Patient p = patientService.getById(patientId);
         var appointment = appointmentService.book(d, p, when);
-        System.out.println("Booked: " + appointment.describe());
-    }
+        System.out.println("Booked (id " + appointment.getId() + "): " + appointment.describe());
+    }0
 
     private static void manageAppointment() throws AppointmentNotFoundException {
         int id = console.readInt("Appointment id: ");

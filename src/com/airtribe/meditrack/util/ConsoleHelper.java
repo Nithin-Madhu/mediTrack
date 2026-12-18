@@ -36,13 +36,5 @@ public final class ConsoleHelper {
         }
     }
 
-    public <T> T readValidated(java.util.function.Supplier<T> parser) {
-        while (true) {
-            try {
-                return parser.get();
-            } catch (InvalidDataException e) {
-                System.out.println("Invalid input: " + e.getMessage());
-            }
-        }
-    }
+
 }
