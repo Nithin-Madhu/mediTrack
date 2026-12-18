@@ -9,7 +9,9 @@ import com.airtribe.meditrack.util.DataStore;
 import com.airtribe.meditrack.util.IdGenerator;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class DoctorService implements Searchable<Doctor> {
 
@@ -63,5 +65,19 @@ public class DoctorService implements Searchable<Doctor> {
             store.add(d);
             IdGenerator.advanceTo(d.getId());
         }
+    }
+
+    public double averageFee() {
+        return store.findAll().stream()
+                .mapToDouble(Doctor::getConsultationFee)
+                .average()
+                .orElse(0);
+    }
+
+    public List<Doctor> findBySpecializationStream(Specialization specialization) {
+        return store.findAll().stream()
+                .filter(d -> d.getSpecialization() == specialization)
+                .sorted(Comparator.comparing(Doctor::getConsultationFee))
+                .collect(Collectors.toList());
     }
 }

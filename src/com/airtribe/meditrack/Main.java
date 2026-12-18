@@ -54,6 +54,7 @@ public class Main {
                     case 6 -> searchDoctors();
                     case 7 -> searchPatients();
                     case 8 -> listAppointments();
+                    case 9 -> showAnalytics();
                     case 0 -> { saveData(); running = false; }
                     default -> System.out.println("Unknown option.");
                 }
@@ -78,6 +79,7 @@ public class Main {
                 6. Search doctors
                 7. Search patients
                 8. List all appointments
+                9. Analytics
                 0. Exit""");
     }
 
@@ -174,5 +176,19 @@ public class Main {
         patientService.saveToFile(PATIENTS_FILE);
         appointmentService.saveToFile(APPOINTMENTS_FILE);
         System.out.println("Data saved.");
+    }
+
+    private static void showAnalytics() {
+        System.out.printf("Average consultation fee: %.2f%n", doctorService.averageFee());
+        System.out.println("Appointments per doctor:");
+        appointmentService.appointmentsPerDoctor().forEach((doctorId, count) -> {
+            String name;
+            try {
+                name = doctorService.getById(doctorId).getName();
+            } catch (InvalidDataException e) {
+                name = "Unknown";
+            }
+            System.out.println("  " + name + " (#" + doctorId + "): " + count);
+        });
     }
 }

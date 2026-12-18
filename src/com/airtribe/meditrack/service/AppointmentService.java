@@ -15,6 +15,8 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 public class AppointmentService {
 
@@ -101,5 +103,10 @@ public class AppointmentService {
             store.add(a);
             IdGenerator.advanceTo(a.getId());
         }
+    }
+
+    public Map<Integer, Long> appointmentsPerDoctor() {
+        return store.findAll().stream()
+                .collect(Collectors.groupingBy(a -> a.getDoctor().getId(), Collectors.counting()));
     }
 }
